@@ -1,0 +1,12 @@
+{
+  "name": "clipsnap",
+  "version": "1.0.0",
+  "description": "ClipSnap – Chrome MV3 video clipping and recording assistant",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/time-and-validation.test.js",
+    "verify": "node scripts/verify-extension.js",
+    "icons": "py scripts/generate_icons.py"
+  }
+}

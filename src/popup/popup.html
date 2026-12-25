@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipSnap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon32.png" alt="ClipSnap" class="logo" />
+        <div>
+          <h1>ClipSnap</h1>
+          <p class="subtitle">Authorized clip &amp; record studio</p>
+        </div>
+      </div>
+      <span class="rec-pill" id="rec-pill">Idle</span>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="record">Record</button>
+      <button type="button" class="tab" data-tab="history">History</button>
+      <button type="button" class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <section class="panel active" id="panel-record">
+      <div class="card center">
+        <div class="timer" id="rec-timer">00:00:00</div>
+        <div class="btn-row">
+          <button type="button" class="btn rec" id="btn-rec-start">Start Recording</button>
+          <button type="button" class="btn hidden" id="btn-rec-pause">Pause</button>
+          <button type="button" class="btn primary hidden" id="btn-rec-resume">Resume</button>
+          <button type="button" class="btn rec hidden" id="btn-rec-stop">Stop &amp; Save</button>
+        </div>
+        <button type="button" class="btn full" id="btn-open-panel">Open Floating Panel on YouTube</button>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <span class="label">Backend (8766)</span>
+          <span class="status-text" id="backend-status">Not checked</span>
+          <button type="button" class="btn small" id="btn-check-backend">Check</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label" style="margin-bottom:4px">Keyboard Shortcuts</div>
+        <div class="hint"><code>Alt+Shift+C</code> Toggle Panel · <code>Alt+Shift+A</code> Start</div>
+        <div class="hint"><code>Alt+Shift+E</code> End · <code>Alt+Shift+R</code> Record / Stop</div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-history">
+      <div class="row" style="margin-bottom:8px">
+        <span class="hint">Recent exports &amp; recordings</span>
+        <button type="button" class="btn small" id="btn-clear-history">Clear</button>
+      </div>
+      <div class="list" id="history-list"></div>
+    </section>
+
+    <section class="panel" id="panel-settings">
+      <div class="card">
+        <label class="field">
+          <span>Default Format</span>
+          <select id="set-format">
+            <option value="mp4">MP4 (H.264)</option>
+            <option value="webm">WebM (VP9)</option>
+            <option value="mp3">MP3 Audio</option>
+            <option value="m4a">M4A Audio</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Default Quality</span>
+          <select id="set-quality">
+            <option value="original">Original</option>
+            <option value="1080p">1080p</option>
+            <option value="720p">720p</option>
+            <option value="480p">480p</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Default Aspect Ratio</span>
+          <select id="set-aspect">
+            <option value="original">Original</option>
+            <option value="9:16">Vertical 9:16</option>
+            <option value="1:1">Square 1:1</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Default Crop Mode</span>
+          <select id="set-crop-mode">
+            <option value="auto">Auto Video Only (Default)</option>
+            <option value="manual">Manual Crop</option>
+            <option value="original">Original Player</option>
+            <option value="16:9">16:9 Landscape</option>
+            <option value="9:16">9:16 Reels / Shorts</option>
+            <option value="1:1">1:1 Square</option>
+            <option value="full_tab">Full Tab</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Compression</span>
+          <select id="set-compression">
+            <option value="high">High Quality</option>
+            <option value="balanced">Balanced</option>
+            <option value="small">Small File</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Recording Countdown</span>
+          <select id="set-countdown">
+            <option value="0">Off</option>
+            <option value="3">3 seconds</option>
+            <option value="5">5 seconds</option>
+          </select>
+        </label>
+      </div>
+      <div class="card">
+        <label class="field">
+          <span>Backend URL (localhost only)</span>
+          <input type="url" id="set-backend-url" placeholder="http://127.0.0.1:8766" />
+        </label>
+        <label class="field">
+          <span>Backend Auth Token (X-ClipSnap-Token)</span>
+          <input type="password" id="set-backend-token" placeholder="Paste from backend/.clipsnap-token" autocomplete="off" />
+        </label>
+        <button type="button" class="btn primary full" id="btn-save-settings">Save Settings</button>
+      </div>
+    </section>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
